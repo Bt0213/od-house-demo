@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The OD House - House on Rent in Angul, Bhubaneswar, Cuttack | Odisha</title>
+<meta name="description" content="The OD House - Verified houses on rent in Angul 759121, Bhubaneswar 751001, Cuttack 753001, Dhenkanal. No brokerage. Enquiry directly to owner email.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f7fa;color:#111}
+header{background:#0f3d3e;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:20px} header b span{color:#ff7a00}
+header small{display:block;font-size:11px;opacity:.8}
+.hero{background:#0f3d3e;color:#fff;padding:24px 16px 28px;text-align:center}
+.hero h1{font-size:26px;line-height:1.2}
+.hero p{opacity:.85;margin:10px 0 16px;font-size:14px}
+.search{background:#fff;border-radius:12px;padding:6px;display:flex;gap:6px}
+.search input{flex:1;border:none;outline:none;padding:12px;font-size:15px}
+.search button{background:#ff7a00;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+.cities{display:flex;gap:8px;overflow:auto;padding:12px 16px}
+.chip{background:#fff;border:2px solid #ddd;padding:8px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;font-weight:bold}
+.chip.active{background:#0f3d3e;color:#fff;border-color:#0f3d3e}
+.pincode{background:#fff;margin:0 16px;padding:12px;border-radius:10px;font-size:13px;line-height:1.7}
+.pincode b{color:#ff7a00}
+.grid{padding:16px;display:grid;gap:14px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:14px}
+.card-body h3{font-size:18px}
+.card-body p{font-size:13px;color:#555;margin:6px 0}
+.price{font-size:20px;font-weight:bold;color:#0f3d3e}
+.price small{font-size:12px;color:#777}
+.tag{display:inline-block;background:#e8f5e9;color:#0f7a3d;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.btn{display:block;text-align:center;background:#ff7a00;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:10px}
+.section{padding:4px 16px 16px}
+.section h2{font-size:20px;margin-bottom:10px}
+.city-card{background:#fff;border-radius:12px;padding:14px;display:flex;justify-content:space-between;margin-bottom:10px}
+form{background:#fff;margin:16px;padding:16px;border-radius:14px}
+form h2{margin-bottom:4px} form p{font-size:13px;color:#555;margin-bottom:12px}
+form input,form select,form textarea{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+form button{width:100%;background:#0f3d3e;color:#fff;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+footer{background:#111;color:#fff;text-align:center;padding:20px;font-size:13px;line-height:1.8}
+footer a{color:#ff7a00}
+</style>
+</head>
+<body>
+
+<header>
+  <div><b>THE <span>OD</span> HOUSE</b><small>Chhendipada, Angul, Odisha</small></div>
+  <div style="font-size:13px">📞 Call Now</div>
+</header>
+
+<div class="hero">
+  <h1>Rent Houses in Odisha<br>Verified • No Brokerage</h1>
+  <p>Rooms • 1BHK • 2BHK • Houses on Rent in Angul, Bhubaneswar, Cuttack</p>
+  <div class="search">
+    <input id="searchInput" placeholder="Search by City, Area or Pincode... e.g. Angul, 759121">
+    <button onclick="doSearch()">Search</button>
+  </div>
+</div>
+
+<div class="cities">
+  <div class="chip active" onclick="filterCity('All',this)">All Cities</div>
+  <div class="chip" onclick="filterCity('Angul',this)">Angul</div>
+  <div class="chip" onclick="filterCity('Bhubaneswar',this)">Bhubaneswar</div>
+  <div class="chip" onclick="filterCity('Cuttack',this)">Cuttack</div>
+  <div class="chip" onclick="filterCity('Dhenkanal',this)">Dhenkanal</div>
+</div>
+
+<div class="pincode">
+  <b>📍 Popular Pincodes:</b><br>
+  Angul - <b>759121</b> &nbsp;|&nbsp; Bhubaneswar - <b>751001</b><br>
+  Cuttack - <b>753001</b> &nbsp;|&nbsp; Dhenkanal - <b>759001</b><br>
+  <span style="color:#666">Select your city pincode to see nearby houses</span>
+</div>
+
+<div class="grid" id="list"></div>
+
+<div class="section">
+  <h2>Browse by City - SEO Pages</h2>
+  <div class="city-card"><div><b>House on Rent in Angul</b><br><small>Pincode 759121 • 12 Houses</small></div><a href="#enquiry">View →</a></div>
+  <div class="city-card"><div><b>House on Rent in Bhubaneswar</b><br><small>Pincode 751001 • 18 Houses</small></div><a href="#enquiry">View →</a></div>
+  <div class="city-card"><div><b>House on Rent in Cuttack</b><br><small>Pincode 753001 • 9 Houses</small></div><a href="#enquiry">View →</a></div>
+  <div class="city-card"><div><b>House on Rent in Dhenkanal</b><br><small>Pincode 759001 • 7 Houses</small></div><a href="#enquiry">View →</a></div>
+  <p style="font-size:12px;color:#666;margin-top:6px">Each city has its own page - this helps Google Indexing & SEO. Customer searching "House on rent in Angul" will find The OD House on Google.</p>
+</div>
+
+<form id="enquiry" action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST">
+  <h2>Send Enquiry to Email 📧</h2>
+  <p>Enquiry goes directly to owner email, not WhatsApp. Owner will call you back.</p>
+  <input type="text" name="name" placeholder="Your Name" required>
+  <input type="tel" name="phone" placeholder="Your Phone Number" required>
+  <select name="city" required>
+    <option value="">Select City</option>
+    <option>Angul - 759121</option>
+    <option>Bhubaneswar - 751001</option>
+    <option>Cuttack - 753001</option>
+    <option>Dhenkanal - 759001</option>
+  </select>
+  <input type="text" name="pincode" placeholder="Your Pincode - e.g. 759121">
+  <select name="budget">
+    <option>Budget - Rs 3,500 / Room</option>
+    <option>Budget - Rs 6,000 / 1BHK</option>
+    <option>Budget - Rs 8,000 / 2BHK</option>
+    <option>Budget - Rs 10,000+ / House</option>
+  </select>
+  <textarea name="message" placeholder="Message - When do you want to shift?"></textarea>
+  <input type="hidden" name="_subject" value="New Rental Enquiry - The OD House">
+  <input type="hidden" name="_captcha" value="false">
+  <button type="submit">Send Enquiry to Email →</button>
+</form>
+
+<footer>
+  <b>THE OD HOUSE</b><br>
+  Chhendipada, Angul, Odisha<br>
+  Angul 759121 | Bhubaneswar 751001 | Cuttack 753001<br>
+  <a href="#">Call</a> • <a href="#">Email</a> • <a href="#">Directions</a><br>
+  © 2026 The OD House - All Rights Reserved
+</footer>
+
+<script>
+const houses=[
+ {city:"Angul",pin:"759121",title:"2BHK House - Angul Town",area:"Near Market, Angul",price:8000,img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800",tag:"Verified"},
+ {city:"Bhubaneswar",pin:"751001",title:"1BHK Flat - Bhubaneswar",area:"Patia, Bhubaneswar",price:10000,img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800",tag:"Verified"},
+ {city:"Cuttack",pin:"753001",title:"Single Room - Cuttack",area:"Link Road, Cuttack",price:3500,img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",tag:"No Brokerage"},
+ {city:"Dhenkanal",pin:"759001",title:"1BHK House - Dhenkanal",area:"Near Bus Stand, Dhenkanal",price:6000,img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",tag:"Verified"},
+ {city:"Angul",pin:"759121",title:"3BHK Independent House - Angul",area:"Chhendipada, Angul",price:12000,img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",tag:"New"},
+ {city:"Bhubaneswar",pin:"751001",title:"2BHK House - Bhubaneswar",area:"Khandagiri, Bhubaneswar",price:11000,img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800",tag:"Verified"},
+];
+let currentCity="All";
+function render(list){
+  document.getElementById("list").innerHTML=list.map(h=>`
+  <div class="card">
+    <img src="${h.img}">
+    <div class="card-body">
+      <span class="tag">${h.tag}</span>
+      <h3>${h.title}</h3>
+      <p>📍 ${h.area} • Pincode ${h.pin}</p>
+      <div class="price">₹${h.price.toLocaleString('en-IN')}<small>/month</small></div>
+      <a class="btn" href="#enquiry" onclick="document.querySelector('select[name=city]').value='${h.city} - ${h.pin}'">Enquire for this House →</a>
+    </div>
+  </div>`).join("") || "<p style='text-align:center;padding:20px'>No houses found. Try Angul / 759121</p>";
+}
+function filterCity(c,el){
+  currentCity=c;
+  document.querySelectorAll(".chip").forEach(ch=>ch.classList.remove("active"));
+  el.classList.add("active");
+  render(c==="All"?houses:houses.filter(h=>h.city===c));
+}
+function doSearch(){
+  let q=document.getElementById("searchInput").value.toLowerCase();
+  render(houses.filter(h=>(h.city+h.pin+h.title+h.area).toLowerCase().includes(q)));
+}
+render(houses);
+</script>
+</body>
+</html>
